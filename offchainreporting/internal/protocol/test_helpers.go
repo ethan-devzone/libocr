@@ -1,9 +1,9 @@
 package protocol
 
-import "github.com/smartcontractkit/libocr/offchainreporting/types"
+import "github.com/smartcontractkit/libocr/commontypes"
 
 // Used only for testing
 type XXXUnknownMessageType struct{}
 
 // Conform to protocol.Message interface
-func (XXXUnknownMessageType) process(*oracleState, types.OracleID) {}
+func (XXXUnknownMessageType) process(*oracleState, commontypes.OracleID) {}

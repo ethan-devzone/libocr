@@ -3,13 +3,13 @@ package protocol
 import (
 	"log"
 
-	"github.com/smartcontractkit/libocr/offchainreporting/types"
+	"github.com/smartcontractkit/libocr/commontypes"
 )
 
 // NetworkSender sends messages to other oracles
 type NetworkSender interface {
 	// SendTo(msg, to) sends msg to "to"
-	SendTo(msg Message, to types.OracleID)
+	SendTo(msg Message, to commontypes.OracleID)
 	// Broadcast(msg) sends msg to all oracles
 	Broadcast(msg Message)
 }
@@ -46,7 +46,7 @@ func NewSimpleNetwork(n int) *SimpleNetwork {
 }
 
 // Endpoint returns the interface for oracle id's networking facilities
-func (net *SimpleNetwork) Endpoint(id types.OracleID) (NetworkEndpoint, error) {
+func (net *SimpleNetwork) Endpoint(id commontypes.OracleID) (NetworkEndpoint, error) {
 	return SimpleNetworkEndpoint{
 		net,
 		id,
@@ -56,14 +56,14 @@ func (net *SimpleNetwork) Endpoint(id types.OracleID) (NetworkEndpoint, error) {
 // SimpleNetworkEndpoint is a strawman (in-memory) implementation of
 // NetworkEndpoint, used by SimpleNetwork
 type SimpleNetworkEndpoint struct {
-	net *SimpleNetwork // Reference back to network for all participants
-	id  types.OracleID // Index of oracle this endpoint pertains to
+	net *SimpleNetwork       // Reference back to network for all participants
+	id  commontypes.OracleID // Index of oracle this endpoint pertains to
 }
 
 var _ NetworkEndpoint = (*SimpleNetworkEndpoint)(nil)
 
 // SendTo sends msg to oracle "to"
-func (end SimpleNetworkEndpoint) SendTo(msg Message, to types.OracleID) {
+func (end SimpleNetworkEndpoint) SendTo(msg Message, to commontypes.OracleID) {
 	log.Printf("[%v] sending to %v: %T\n", end.id, to, msg)
 	end.net.chs[to] <- MessageWithSender{msg, end.id}
 }
